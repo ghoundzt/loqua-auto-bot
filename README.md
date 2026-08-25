@@ -13,6 +13,8 @@ Persistensi Sesi: Menyimpan data browser/dompet di direktori lokal (./loqua_user
 
 E2EE Native Bypass: Memanfaatkan peramban langsung agar enkripsi client-side (ciphertext, nonce, dan signature) diproses otomatis oleh Web Loqua.
 
+---
+
 ### Prasyarat Sistem
 Linux (Ubuntu 20.04/22.04/24.04 atau Debian-based)
 
@@ -27,8 +29,9 @@ Buka terminal dan buat folder kerja baru:
 ```Bash
 mkdir -p ~/loqua-bot
 cd ~/loqua-bot
-2. Konfigurasi Virtual Environment (venv)
 ```
+
+### 2. Konfigurasi Virtual Environment (venv)
 
 2. Gunakan virtual environment untuk mencegah error externally-managed-environment (PEP 668):
 
