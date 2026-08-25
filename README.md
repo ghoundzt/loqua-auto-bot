@@ -1,7 +1,8 @@
-Loqua Network Auto Check-In & Global Chat Bot
-Bot otomasi berbasis Python dan Playwright untuk menyelesaikan tugas harian Daily Check-in dan berinteraksi di Global Chat (50+ pesan organik) pada platform Loqua Network (loqua.net). Menggunakan browser Chromium otomatis dengan sesi tersimpan (persistent session) sehingga tidak memerlukan login ulang atau penanganan enkripsi manual.
+# Loqua Network Auto Check-In & Global Chat Bot
 
-Fitur Utama
+Bot otomasi berbasis Python dan Playwright untuk menyelesaikan tugas harian Daily Check-in dan berinteraksi di Global Chat (50+ pesan organik) pada platform Loqua Network (loqua.net). Menggunakan browser Chromium otomatis dengan sesi tersimpan (persistent session) sehingga tidak memerlukan login ulang atau penanganan enkripsi manual.
+---
+## Fitur Utama
 Otomatisasi Check-In Harian: Mendeteksi dan menekan tombol Daily Check-in untuk klaim +300 poin.
 
 Target Chat Harian Organik: Mengirim pesan acak bervariasi dengan target yang dapat disesuaikan (default: 50 pesan).
@@ -12,38 +13,45 @@ Persistensi Sesi: Menyimpan data browser/dompet di direktori lokal (./loqua_user
 
 E2EE Native Bypass: Memanfaatkan peramban langsung agar enkripsi client-side (ciphertext, nonce, dan signature) diproses otomatis oleh Web Loqua.
 
-Prasyarat Sistem
+### Prasyarat Sistem
 Linux (Ubuntu 20.04/22.04/24.04 atau Debian-based)
 
 Python 3.10+
 
 Akses Internet dan Hak Akses sudo
 
-Panduan Instalasi Langkah-demi-Langkah
+### Panduan Instalasi Langkah-demi-Langkah
 1. Persiapan Folder Proyek
 Buka terminal dan buat folder kerja baru:
 
-Bash
+```Bash
 mkdir -p ~/loqua-bot
 cd ~/loqua-bot
 2. Konfigurasi Virtual Environment (venv)
-Gunakan virtual environment untuk mencegah error externally-managed-environment (PEP 668):
+```
 
-Bash
+2. Gunakan virtual environment untuk mencegah error externally-managed-environment (PEP 668):
+
+```Bash
 # Instal paket python-venv sistem
 sudo apt update && sudo apt install -y python3-venv
+```
 
-# Buat lingkungan virtual bernama 'venv'
+#### Buat lingkungan virtual bernama 'venv'
+```
 python3 -m venv venv
+```
 
-# Aktifkan virtual environment
+## Aktifkan virtual environment
+```
 source venv/bin/activate
+```
 (Prompt terminal akan memiliki awalan (venv) saat aktif).
 
 3. Instalasi Playwright & Chromium Headless
 Pasang pustaka Playwright dan dependensi browser Chromium:
 
-Bash
+```Bash
 # Instal modul python
 pip install playwright
 
@@ -52,11 +60,14 @@ playwright install chromium
 
 # Instal dependensi sistem operasi Linux untuk Chromium
 playwright install-deps chromium
+```
+
 Pembuatan Script Bot
 Buat file baru bernama loqua_browser_bot.py:
 
-Bash
+```Bash
 nano loqua_browser_bot.py
+```
 
 copy paste code .py
 
@@ -66,25 +77,30 @@ Tekan Ctrl + O lalu tekan Enter.
 
 Tekan Ctrl + X untuk keluar dari nano.
 
-Cara Menjalankan Bot
+###Cara Menjalankan Bot
 1. Inisialisasi Pertama (Login Akun)
 Jalankan bot dengan mode GUI (headless=False):
 
-Bash
-python loqua_browser_bot.py
+```Bash
+python loqua_browser_bot.py`
+```
 Jendela browser Chromium akan terbuka.
+
+---
 
 Hubungkan wallet Sui / zkLogin Anda ke web Loqua secara manual.
 
 Setelah terhubung, biarkan bot menyelesaikan tugasnya. Sesi login akan tersimpan otomatis ke folder loqua_user_profile.
 
-2. Eksekusi Harian Berikutnya
+### 2. Eksekusi Harian Berikutnya
 Untuk eksekusi harian berikutnya, cukup jalankan:
 
-Bash
+```Bash
 cd ~/loqua-bot
 source venv/bin/activate
 python loqua_browser_bot.py
+```
+
 Pengaturan Lanjutan (Opsional)
 Mode Background / VPS (Tanpa Jendela):
 Edit file loqua_browser_bot.py dan ubah parameter browser:
@@ -101,8 +117,9 @@ MAX_DELAY = 20           # Detik maksimal
 Otomasi Terjadwal (Crontab):
 Buka crontab:
 
-Bash
+```Bash
 crontab -e
+```
 Jadwalkan eksekusi otomatis setiap hari pukul 08.00 pagi:
 
 Bash
